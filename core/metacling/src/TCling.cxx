@@ -1452,10 +1452,12 @@ std::string GetDefinedValue(llvm::StringRef Contents, llvm::StringRef Macro)
 /// often keep their size from one release to the next. Comparing the content
 /// of all headers takes about 10 ms, so it is only done on request.
 ///
-/// On macOS the headers of the SDK (the sysroot) are not compared: the SDK is
-/// the one of the Xcode or Command Line Tools installation at hand, which ROOT
-/// neither ships nor can require, so it differs from the one of the build for
-/// practically everybody. Only libc++ and clang's own headers are compared.
+/// On macOS the headers found in the SDK (the sysroot) are not compared: the
+/// SDK is the one of the Xcode or Command Line Tools installation at hand,
+/// which ROOT neither ships nor can require, so it differs from the one of the
+/// build for practically everybody. Only the headers that ROOT ships are
+/// compared: libc++, clang's own and, with bundle_system_headers, the bundled
+/// C headers of the SDK.
 ///
 /// `Root.CheckSystemHeaders` in .rootrc, or the environment variable
 /// ROOT_CHECK_SYSTEM_HEADERS, set to 0 (or no) disables the check, and 2 also
@@ -1576,7 +1578,8 @@ static void CheckSystemHeaders(cling::Interpreter &clingInterp)
 #ifdef R__MACOSX
          // The SDK comes from the Xcode or Command Line Tools installation at
          // hand, not with ROOT, and is practically never the one of the build.
-         // Only check the headers that ROOT can guarantee (libc++, clang's).
+         // Only check the headers that ROOT ships (libc++, clang's and the
+         // bundled C headers of the SDK, which are outside of the sysroot).
          if (buildDirs[bestDir].fInSysroot)
             continue;
 #endif
