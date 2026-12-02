@@ -88,6 +88,7 @@ target_include_directories(Dictgen SYSTEM PRIVATE ${CLANG_INCLUDE_DIRS} ${LLVM_I
 set_target_properties(Dictgen PROPERTIES
   COMPILE_FLAGS "${CMAKE_CXX_FLAGS} ${CLING_CXXFLAGS}"
   VISIBILITY_INLINES_HIDDEN "ON"
+  CXX_VISIBILITY_PRESET "hidden"
 )
 
 if(CXX_HAS_fno_rtti)
