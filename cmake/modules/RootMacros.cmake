@@ -1744,7 +1744,6 @@ function(ROOT_PYTHON_PACKAGE pkgname)
   add_custom_command(
     OUTPUT ${bytecode_stamp}
     COMMAND ${Python3_EXECUTABLE} -m py_compile ${py_sources_in_build_tree}
-    COMMAND ${Python3_EXECUTABLE} -O -m py_compile ${py_sources_in_build_tree}
     COMMAND ${CMAKE_COMMAND} -E touch ${bytecode_stamp}
     DEPENDS ${copy_stamp}
     COMMENT "Compiling ${pkgname} Python sources"
